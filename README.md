@@ -449,7 +449,7 @@ Tạo một thư mục trên Teams, **đặt tên bằng họ tên nhóm trưở
 **Hỏi: Tôi không rành máy tính, có làm được không?**
 Được. Bạn chỉ cần đăng ký Supabase, copy-paste file SQL, mở 2 file bằng trình duyệt/Power BI. Không cần gõ lệnh dòng lệnh nào nếu chỉ làm demo. Toàn bộ thao tác nằm trong các bước 1–7 ở trên.
 
-**Hỏi: File `index.html` nặng 1,6 MB, sao không mở trong Word?**
+**Hỏi: File `index.html` nặng khoảng 0,7 MB, sao không mở trong Word?**
 Đó là ứng dụng web đóng gói sẵn — **mở bằng trình duyệt** (Chrome/Edge/Firefox), đừng mở bằng Word. Nếu trình duyệt mở ra trang trắng: kiểm tra tên file còn đúng `index.html` và mở từ đúng thư mục gốc.
 
 **Hỏi: Web app báo "Không kết nối được Supabase"?**

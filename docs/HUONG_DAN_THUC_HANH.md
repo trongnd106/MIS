@@ -31,7 +31,7 @@
 | Docker *(tuỳ chọn)* | container Postgres local `btl-pg` | Chạy `extract_data.py` không cần Supabase |
 | Node.js + pnpm *(chỉ khi sửa web app)* | Node 22 | `pnpm run build` trong `webapp/` |
 
-> **Không bắt buộc Node** để demo: [`index.html`](../index.html) là bản bundle 1 file (~1,6 MB, JS + CSS đã inline, không cần server).
+> **Không bắt buộc Node** để demo: [`index.html`](../index.html) là bản bundle 1 file (~0,7 MB, JS + CSS đã inline, không cần server).
 
 ### 1.2. Tạo project Supabase
 
