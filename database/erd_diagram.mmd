@@ -1,0 +1,101 @@
+---
+title: "ERD — CSDL Bán hàng MIS Store (7 bảng, 3NF)"
+config:
+  theme: neutral
+  themeVariables:
+    fontFamily: "DejaVu Sans, Arial, sans-serif"
+    fontSize: "14px"
+    primaryColor: "#e8f0fe"
+    primaryBorderColor: "#3b5bdb"
+    lineColor: "#555555"
+  er:
+    layoutDirection: "TB"
+    entityPadding: 12
+    minEntityWidth: 180
+    minEntityHeight: 40
+    strokeWidth: 1.4
+---
+erDiagram
+    %% =========================================================
+    %% QUAN HỆ GIỮA 7 BẢNG — tên entity = tên bảng thật trong
+    %% supabase_schema_and_seed.sql. Ký hiệu bản số (Crow's Foot):
+    %%   || = đúng 1 ; |o = 0 hoặc 1 ; o{ = 0 hoặc nhiều ; |{ = 1 hoặc nhiều
+    %% =========================================================
+    categories ||--o{ products : "phân loại (1-N, RESTRICT)"
+    customers  ||--o{ orders : "đặt hàng (1-N, RESTRICT)"
+    employees  ||--o{ orders : "bán hàng (1-N, RESTRICT)"
+    orders     ||--o{ order_items : "gồm dòng hàng (1-N, CASCADE)"
+    products   ||--o{ order_items : "xuất hiện trong (1-N, RESTRICT)"
+    products   ||--o{ inventory_logs : "biến động tồn (1-N, RESTRICT)"
+    orders     |o--o{ inventory_logs : "log bán hàng (order_id NULL, SET NULL)"
+
+    %% =========================================================
+    %% ENTITIES — đối chiếu 100% với DDL trong supabase_schema_and_seed.sql
+    %% =========================================================
+    categories {
+        bigint category_id PK "IDENTITY"
+        text name UK "NOT NULL, UNIQUE"
+        text description "NULL"
+        timestamptz created_at "NOT NULL, DEFAULT now()"
+    }
+
+    products {
+        bigint product_id PK "IDENTITY"
+        bigint category_id FK "NOT NULL → categories"
+        text sku UK "NOT NULL, UNIQUE"
+        text name "NOT NULL"
+        text description "NULL"
+        numeric unit_price "NUMERIC(12,2) NOT NULL, CHECK > 0"
+        integer stock_quantity "NOT NULL, DEFAULT 0, CHECK >= 0"
+        integer reorder_level "NOT NULL, DEFAULT 10, CHECK >= 0"
+        boolean is_active "NOT NULL, DEFAULT true"
+        timestamptz created_at "NOT NULL, DEFAULT now()"
+    }
+
+    customers {
+        bigint customer_id PK "IDENTITY"
+        text full_name "NOT NULL"
+        text phone UK "NOT NULL, UNIQUE, CHECK 10 số 0xxxxxxxxx"
+        text email UK "NULL, UNIQUE, CHECK định dạng email"
+        text city "NULL"
+        timestamptz created_at "NOT NULL, DEFAULT now()"
+    }
+
+    employees {
+        bigint employee_id PK "IDENTITY"
+        text employee_code UK "NOT NULL, UNIQUE"
+        text full_name "NOT NULL"
+        text role "NOT NULL, CHECK 3 vai trò"
+        text phone UK "NOT NULL, UNIQUE, CHECK 10 số"
+        text email UK "NULL, UNIQUE"
+        date hired_at "NOT NULL, DEFAULT CURRENT_DATE"
+        boolean is_active "NOT NULL, DEFAULT true"
+    }
+
+    orders {
+        bigint order_id PK "IDENTITY"
+        text order_code UK "NOT NULL, UNIQUE, DEFAULT HD-YYYYMMDD-xxxxxx"
+        bigint customer_id FK "NOT NULL → customers"
+        bigint employee_id FK "NOT NULL → employees"
+        timestamptz order_date "NOT NULL, DEFAULT now()"
+        text status "NOT NULL, DEFAULT completed, CHECK pending/completed/cancelled"
+        text note "NULL"
+        timestamptz created_at "NOT NULL, DEFAULT now()"
+    }
+
+    order_items {
+        bigint order_id PK "NOT NULL → orders (CASCADE)"
+        bigint product_id PK "NOT NULL → products (RESTRICT)"
+        integer quantity "NOT NULL, CHECK > 0"
+        numeric unit_price "NUMERIC(12,2) NOT NULL, CHECK > 0 — giá chốt lúc bán"
+    }
+
+    inventory_logs {
+        bigint log_id PK "IDENTITY"
+        bigint product_id FK "NOT NULL → products"
+        bigint order_id FK "NULL → orders (SET NULL)"
+        integer change_qty "NOT NULL, CHECK khác 0"
+        text transaction_type "NOT NULL, CHECK import/sale/adjustment/return"
+        text note "NULL"
+        timestamptz created_at "NOT NULL, DEFAULT now()"
+    }

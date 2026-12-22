@@ -1,0 +1,822 @@
+{
+ "kpi": [
+  {
+   "total_revenue": 19210000,
+   "revenue_all": 21580000,
+   "total_orders": 21,
+   "orders_all": 24,
+   "total_quantity": 54,
+   "total_customers": 8,
+   "products_sold": 15
+  }
+ ],
+ "monthly": [
+  {
+   "ym": "2025-01",
+   "orders": 4,
+   "quantity": 10,
+   "revenue": 3410000
+  },
+  {
+   "ym": "2025-02",
+   "orders": 4,
+   "quantity": 9,
+   "revenue": 3610000
+  },
+  {
+   "ym": "2025-03",
+   "orders": 4,
+   "quantity": 9,
+   "revenue": 3530000
+  },
+  {
+   "ym": "2025-04",
+   "orders": 4,
+   "quantity": 14,
+   "revenue": 3440000
+  },
+  {
+   "ym": "2025-05",
+   "orders": 3,
+   "quantity": 7,
+   "revenue": 3340000
+  },
+  {
+   "ym": "2025-06",
+   "orders": 2,
+   "quantity": 5,
+   "revenue": 1880000
+  }
+ ],
+ "by_category": [
+  {
+   "category": "Giày dép",
+   "quantity": 10,
+   "revenue": 5800000
+  },
+  {
+   "category": "Quần jean",
+   "quantity": 9,
+   "revenue": 4000000
+  },
+  {
+   "category": "Phụ kiện",
+   "quantity": 14,
+   "revenue": 3960000
+  },
+  {
+   "category": "Áo thun",
+   "quantity": 16,
+   "revenue": 2800000
+  },
+  {
+   "category": "Áo khoác",
+   "quantity": 5,
+   "revenue": 2650000
+  }
+ ],
+ "by_city": [
+  {
+   "city": "Hà Nội",
+   "orders": 6,
+   "revenue": 6210000
+  },
+  {
+   "city": "TP. Hồ Chí Minh",
+   "orders": 6,
+   "revenue": 4660000
+  },
+  {
+   "city": "Cần Thơ",
+   "orders": 3,
+   "revenue": 2580000
+  },
+  {
+   "city": "Hải Phòng",
+   "orders": 2,
+   "revenue": 2030000
+  },
+  {
+   "city": "Huế",
+   "orders": 2,
+   "revenue": 1960000
+  },
+  {
+   "city": "Đà Nẵng",
+   "orders": 2,
+   "revenue": 1770000
+  }
+ ],
+ "by_status": [
+  {
+   "status": "completed",
+   "orders": 21,
+   "revenue": 19210000
+  },
+  {
+   "status": "cancelled",
+   "orders": 2,
+   "revenue": 1720000
+  },
+  {
+   "status": "pending",
+   "orders": 1,
+   "revenue": 650000
+  }
+ ],
+ "by_employee": [
+  {
+   "employee": "Lê Thị Hồng",
+   "role": "Quản lý cửa hàng",
+   "orders": 5,
+   "revenue": 5550000
+  },
+  {
+   "employee": "Nguyễn Thị Mai",
+   "role": "Bán hàng",
+   "orders": 5,
+   "revenue": 5480000
+  },
+  {
+   "employee": "Trần Quốc Bảo",
+   "role": "Bán hàng",
+   "orders": 6,
+   "revenue": 4160000
+  },
+  {
+   "employee": "Phạm Văn Long",
+   "role": "Kho vận",
+   "orders": 5,
+   "revenue": 4020000
+  }
+ ],
+ "top_products": [
+  {
+   "sku": "GD002",
+   "product": "Giày chạy bộ",
+   "category": "Giày dép",
+   "quantity": 3,
+   "revenue": 2850000
+  },
+  {
+   "sku": "PK002",
+   "product": "Balo thời trang",
+   "category": "Phụ kiện",
+   "quantity": 5,
+   "revenue": 2400000
+  },
+  {
+   "sku": "QJ001",
+   "product": "Quần jean slim",
+   "category": "Quần jean",
+   "quantity": 4,
+   "revenue": 1800000
+  },
+  {
+   "sku": "GD001",
+   "product": "Giày sneaker trắng",
+   "category": "Giày dép",
+   "quantity": 2,
+   "revenue": 1700000
+  },
+  {
+   "sku": "QJ002",
+   "product": "Quần jean baggy",
+   "category": "Quần jean",
+   "quantity": 3,
+   "revenue": 1560000
+  },
+  {
+   "sku": "GD003",
+   "product": "Dép sandal",
+   "category": "Giày dép",
+   "quantity": 5,
+   "revenue": 1250000
+  },
+  {
+   "sku": "AT001",
+   "product": "Áo thun cotton basic",
+   "category": "Áo thun",
+   "quantity": 8,
+   "revenue": 1200000
+  },
+  {
+   "sku": "AK002",
+   "product": "Áo khoác denim",
+   "category": "Áo khoác",
+   "quantity": 2,
+   "revenue": 1160000
+  },
+  {
+   "sku": "AT002",
+   "product": "Áo thun polo",
+   "category": "Áo thun",
+   "quantity": 4,
+   "revenue": 880000
+  },
+  {
+   "sku": "PK003",
+   "product": "Thắt lưng da",
+   "category": "Phụ kiện",
+   "quantity": 3,
+   "revenue": 840000
+  },
+  {
+   "sku": "AK003",
+   "product": "Áo khoác gió",
+   "category": "Áo khoác",
+   "quantity": 2,
+   "revenue": 840000
+  },
+  {
+   "sku": "PK001",
+   "product": "Nón lưỡi trai",
+   "category": "Phụ kiện",
+   "quantity": 6,
+   "revenue": 720000
+  },
+  {
+   "sku": "AT003",
+   "product": "Áo thun oversize",
+   "category": "Áo thun",
+   "quantity": 4,
+   "revenue": 720000
+  },
+  {
+   "sku": "AK001",
+   "product": "Áo khoác bomber",
+   "category": "Áo khoác",
+   "quantity": 1,
+   "revenue": 650000
+  },
+  {
+   "sku": "QJ003",
+   "product": "Quần jean short",
+   "category": "Quần jean",
+   "quantity": 2,
+   "revenue": 640000
+  }
+ ],
+ "low_stock": [
+  {
+   "sku": "GD002",
+   "product": "Giày chạy bộ",
+   "category_id": 4,
+   "category": "Giày dép",
+   "stock_quantity": 5,
+   "reorder_level": 6,
+   "stock_value": 4750000
+  },
+  {
+   "sku": "GD001",
+   "product": "Giày sneaker trắng",
+   "category_id": 4,
+   "category": "Giày dép",
+   "stock_quantity": 8,
+   "reorder_level": 10,
+   "stock_value": 6800000
+  },
+  {
+   "sku": "PK002",
+   "product": "Balo thời trang",
+   "category_id": 5,
+   "category": "Phụ kiện",
+   "stock_quantity": 10,
+   "reorder_level": 10,
+   "stock_value": 4800000
+  }
+ ],
+ "inventory": [
+  {
+   "sku": "AK002",
+   "product": "Áo khoác denim",
+   "category": "Áo khoác",
+   "stock_quantity": 98,
+   "reorder_level": 10,
+   "unit_price": 580000.0,
+   "inventory_value": 56840000,
+   "is_low_stock": 0
+  },
+  {
+   "sku": "QJ002",
+   "product": "Quần jean baggy",
+   "category": "Quần jean",
+   "stock_quantity": 97,
+   "reorder_level": 10,
+   "unit_price": 520000.0,
+   "inventory_value": 50440000,
+   "is_low_stock": 0
+  },
+  {
+   "sku": "QJ001",
+   "product": "Quần jean slim",
+   "category": "Quần jean",
+   "stock_quantity": 99,
+   "reorder_level": 10,
+   "unit_price": 450000.0,
+   "inventory_value": 44550000,
+   "is_low_stock": 0
+  },
+  {
+   "sku": "AK003",
+   "product": "Áo khoác gió",
+   "category": "Áo khoác",
+   "stock_quantity": 98,
+   "reorder_level": 10,
+   "unit_price": 420000.0,
+   "inventory_value": 41160000,
+   "is_low_stock": 0
+  },
+  {
+   "sku": "QJ003",
+   "product": "Quần jean short",
+   "category": "Quần jean",
+   "stock_quantity": 98,
+   "reorder_level": 10,
+   "unit_price": 320000.0,
+   "inventory_value": 31360000,
+   "is_low_stock": 0
+  },
+  {
+   "sku": "PK003",
+   "product": "Thắt lưng da",
+   "category": "Phụ kiện",
+   "stock_quantity": 97,
+   "reorder_level": 10,
+   "unit_price": 280000.0,
+   "inventory_value": 27160000,
+   "is_low_stock": 0
+  },
+  {
+   "sku": "GD003",
+   "product": "Dép sandal",
+   "category": "Giày dép",
+   "stock_quantity": 95,
+   "reorder_level": 10,
+   "unit_price": 250000.0,
+   "inventory_value": 23750000,
+   "is_low_stock": 0
+  },
+  {
+   "sku": "AT002",
+   "product": "Áo thun polo",
+   "category": "Áo thun",
+   "stock_quantity": 96,
+   "reorder_level": 10,
+   "unit_price": 220000.0,
+   "inventory_value": 21120000,
+   "is_low_stock": 0
+  },
+  {
+   "sku": "AT003",
+   "product": "Áo thun oversize",
+   "category": "Áo thun",
+   "stock_quantity": 94,
+   "reorder_level": 10,
+   "unit_price": 180000.0,
+   "inventory_value": 16920000,
+   "is_low_stock": 0
+  },
+  {
+   "sku": "AT001",
+   "product": "Áo thun cotton basic",
+   "category": "Áo thun",
+   "stock_quantity": 92,
+   "reorder_level": 10,
+   "unit_price": 150000.0,
+   "inventory_value": 13800000,
+   "is_low_stock": 0
+  },
+  {
+   "sku": "PK001",
+   "product": "Nón lưỡi trai",
+   "category": "Phụ kiện",
+   "stock_quantity": 94,
+   "reorder_level": 20,
+   "unit_price": 120000.0,
+   "inventory_value": 11280000,
+   "is_low_stock": 0
+  },
+  {
+   "sku": "AK001",
+   "product": "Áo khoác bomber",
+   "category": "Áo khoác",
+   "stock_quantity": 11,
+   "reorder_level": 10,
+   "unit_price": 650000.0,
+   "inventory_value": 7150000,
+   "is_low_stock": 0
+  },
+  {
+   "sku": "GD001",
+   "product": "Giày sneaker trắng",
+   "category": "Giày dép",
+   "stock_quantity": 8,
+   "reorder_level": 10,
+   "unit_price": 850000.0,
+   "inventory_value": 6800000,
+   "is_low_stock": 1
+  },
+  {
+   "sku": "PK002",
+   "product": "Balo thời trang",
+   "category": "Phụ kiện",
+   "stock_quantity": 10,
+   "reorder_level": 10,
+   "unit_price": 480000.0,
+   "inventory_value": 4800000,
+   "is_low_stock": 1
+  },
+  {
+   "sku": "GD002",
+   "product": "Giày chạy bộ",
+   "category": "Giày dép",
+   "stock_quantity": 5,
+   "reorder_level": 6,
+   "unit_price": 950000.0,
+   "inventory_value": 4750000,
+   "is_low_stock": 1
+  }
+ ],
+ "kpi_inventory": [
+  {
+   "total_inventory_value": 361880000,
+   "total_stock": 1092,
+   "low_stock_count": 3,
+   "low_stock_value": 16350000
+  }
+ ],
+ "customers": [
+  {
+   "customer_id": 1,
+   "customer": "Nguyễn Văn An",
+   "city": "Hà Nội",
+   "phone": "0901110001",
+   "orders": 3,
+   "revenue": 3770000,
+   "first_order_date": "2025-01-08"
+  },
+  {
+   "customer_id": 5,
+   "customer": "Hoàng Minh Đức",
+   "city": "Cần Thơ",
+   "phone": "0901110005",
+   "orders": 3,
+   "revenue": 2580000,
+   "first_order_date": "2025-02-05"
+  },
+  {
+   "customer_id": 6,
+   "customer": "Vũ Ngọc Hà",
+   "city": "Hà Nội",
+   "phone": "0901110006",
+   "orders": 3,
+   "revenue": 2440000,
+   "first_order_date": "2025-02-19"
+  },
+  {
+   "customer_id": 2,
+   "customer": "Trần Thị Bình",
+   "city": "TP. Hồ Chí Minh",
+   "phone": "0901110002",
+   "orders": 3,
+   "revenue": 2400000,
+   "first_order_date": "2025-01-15"
+  },
+  {
+   "customer_id": 7,
+   "customer": "Đặng Quốc Huy",
+   "city": "TP. Hồ Chí Minh",
+   "phone": "0901110007",
+   "orders": 3,
+   "revenue": 2260000,
+   "first_order_date": "2025-03-04"
+  },
+  {
+   "customer_id": 4,
+   "customer": "Phạm Thu Dung",
+   "city": "Hải Phòng",
+   "phone": "0901110004",
+   "orders": 2,
+   "revenue": 2030000,
+   "first_order_date": "2025-01-29"
+  },
+  {
+   "customer_id": 8,
+   "customer": "Bùi Thảo Linh",
+   "city": "Huế",
+   "phone": "0901110008",
+   "orders": 2,
+   "revenue": 1960000,
+   "first_order_date": "2025-03-18"
+  },
+  {
+   "customer_id": 3,
+   "customer": "Lê Hoàng Cường",
+   "city": "Đà Nẵng",
+   "phone": "0901110003",
+   "orders": 2,
+   "revenue": 1770000,
+   "first_order_date": "2025-01-22"
+  }
+ ],
+ "new_returning_monthly": [
+  {
+   "ym": "2025-01",
+   "new_customers": 4,
+   "returning_customers": 0
+  },
+  {
+   "ym": "2025-02",
+   "new_customers": 2,
+   "returning_customers": 2
+  },
+  {
+   "ym": "2025-03",
+   "new_customers": 2,
+   "returning_customers": 2
+  },
+  {
+   "ym": "2025-04",
+   "new_customers": 0,
+   "returning_customers": 4
+  },
+  {
+   "ym": "2025-05",
+   "new_customers": 0,
+   "returning_customers": 3
+  },
+  {
+   "ym": "2025-06",
+   "new_customers": 0,
+   "returning_customers": 2
+  }
+ ],
+ "orders_detail": [
+  {
+   "order_id": 24,
+   "order_code": "HD-2025-024",
+   "order_day": "2025-06-18",
+   "order_status": "cancelled",
+   "customer": "Bùi Thảo Linh",
+   "city": "Huế",
+   "employee": "Trần Quốc Bảo",
+   "quantity": 1,
+   "revenue": 650000
+  },
+  {
+   "order_id": 20,
+   "order_code": "HD-2025-023",
+   "order_day": "2025-06-11",
+   "order_status": "completed",
+   "customer": "Đặng Quốc Huy",
+   "city": "TP. Hồ Chí Minh",
+   "employee": "Phạm Văn Long",
+   "quantity": 2,
+   "revenue": 770000
+  },
+  {
+   "order_id": 12,
+   "order_code": "HD-2025-022",
+   "order_day": "2025-06-04",
+   "order_status": "completed",
+   "customer": "Phạm Thu Dung",
+   "city": "Hải Phòng",
+   "employee": "Nguyễn Thị Mai",
+   "quantity": 3,
+   "revenue": 1110000
+  },
+  {
+   "order_id": 17,
+   "order_code": "HD-2025-021",
+   "order_day": "2025-05-28",
+   "order_status": "completed",
+   "customer": "Vũ Ngọc Hà",
+   "city": "Hà Nội",
+   "employee": "Lê Thị Hồng",
+   "quantity": 2,
+   "revenue": 1370000
+  },
+  {
+   "order_id": 15,
+   "order_code": "HD-2025-020",
+   "order_day": "2025-05-21",
+   "order_status": "completed",
+   "customer": "Hoàng Minh Đức",
+   "city": "Cần Thơ",
+   "employee": "Trần Quốc Bảo",
+   "quantity": 3,
+   "revenue": 910000
+  },
+  {
+   "order_id": 9,
+   "order_code": "HD-2025-019",
+   "order_day": "2025-05-14",
+   "order_status": "cancelled",
+   "customer": "Lê Hoàng Cường",
+   "city": "Đà Nẵng",
+   "employee": "Nguyễn Thị Mai",
+   "quantity": 2,
+   "revenue": 1070000
+  },
+  {
+   "order_id": 23,
+   "order_code": "HD-2025-018",
+   "order_day": "2025-05-07",
+   "order_status": "completed",
+   "customer": "Bùi Thảo Linh",
+   "city": "Huế",
+   "employee": "Lê Thị Hồng",
+   "quantity": 2,
+   "revenue": 1060000
+  },
+  {
+   "order_id": 6,
+   "order_code": "HD-2025-017",
+   "order_day": "2025-04-30",
+   "order_status": "completed",
+   "customer": "Trần Thị Bình",
+   "city": "TP. Hồ Chí Minh",
+   "employee": "Trần Quốc Bảo",
+   "quantity": 4,
+   "revenue": 680000
+  },
+  {
+   "order_id": 19,
+   "order_code": "HD-2025-016",
+   "order_day": "2025-04-23",
+   "order_status": "completed",
+   "customer": "Đặng Quốc Huy",
+   "city": "TP. Hồ Chí Minh",
+   "employee": "Phạm Văn Long",
+   "quantity": 5,
+   "revenue": 950000
+  },
+  {
+   "order_id": 11,
+   "order_code": "HD-2025-015",
+   "order_day": "2025-04-16",
+   "order_status": "pending",
+   "customer": "Phạm Thu Dung",
+   "city": "Hải Phòng",
+   "employee": "Nguyễn Thị Mai",
+   "quantity": 1,
+   "revenue": 650000
+  },
+  {
+   "order_id": 1,
+   "order_code": "HD-2025-014",
+   "order_day": "2025-04-09",
+   "order_status": "completed",
+   "customer": "Nguyễn Văn An",
+   "city": "Hà Nội",
+   "employee": "Lê Thị Hồng",
+   "quantity": 2,
+   "revenue": 1170000
+  },
+  {
+   "order_id": 18,
+   "order_code": "HD-2025-013",
+   "order_day": "2025-04-02",
+   "order_status": "completed",
+   "customer": "Vũ Ngọc Hà",
+   "city": "Hà Nội",
+   "employee": "Trần Quốc Bảo",
+   "quantity": 3,
+   "revenue": 640000
+  },
+  {
+   "order_id": 13,
+   "order_code": "HD-2025-012",
+   "order_day": "2025-03-25",
+   "order_status": "completed",
+   "customer": "Hoàng Minh Đức",
+   "city": "Cần Thơ",
+   "employee": "Phạm Văn Long",
+   "quantity": 2,
+   "revenue": 970000
+  },
+  {
+   "order_id": 22,
+   "order_code": "HD-2025-011",
+   "order_day": "2025-03-18",
+   "order_status": "completed",
+   "customer": "Bùi Thảo Linh",
+   "city": "Huế",
+   "employee": "Phạm Văn Long",
+   "quantity": 2,
+   "revenue": 900000
+  },
+  {
+   "order_id": 8,
+   "order_code": "HD-2025-010",
+   "order_day": "2025-03-11",
+   "order_status": "completed",
+   "customer": "Lê Hoàng Cường",
+   "city": "Đà Nẵng",
+   "employee": "Nguyễn Thị Mai",
+   "quantity": 3,
+   "revenue": 1120000
+  },
+  {
+   "order_id": 21,
+   "order_code": "HD-2025-009",
+   "order_day": "2025-03-04",
+   "order_status": "completed",
+   "customer": "Đặng Quốc Huy",
+   "city": "TP. Hồ Chí Minh",
+   "employee": "Trần Quốc Bảo",
+   "quantity": 2,
+   "revenue": 540000
+  },
+  {
+   "order_id": 4,
+   "order_code": "HD-2025-008",
+   "order_day": "2025-02-26",
+   "order_status": "completed",
+   "customer": "Trần Thị Bình",
+   "city": "TP. Hồ Chí Minh",
+   "employee": "Lê Thị Hồng",
+   "quantity": 2,
+   "revenue": 1030000
+  },
+  {
+   "order_id": 16,
+   "order_code": "HD-2025-007",
+   "order_day": "2025-02-19",
+   "order_status": "completed",
+   "customer": "Vũ Ngọc Hà",
+   "city": "Hà Nội",
+   "employee": "Phạm Văn Long",
+   "quantity": 2,
+   "revenue": 430000
+  },
+  {
+   "order_id": 3,
+   "order_code": "HD-2025-006",
+   "order_day": "2025-02-12",
+   "order_status": "completed",
+   "customer": "Nguyễn Văn An",
+   "city": "Hà Nội",
+   "employee": "Nguyễn Thị Mai",
+   "quantity": 3,
+   "revenue": 1450000
+  },
+  {
+   "order_id": 14,
+   "order_code": "HD-2025-005",
+   "order_day": "2025-02-05",
+   "order_status": "completed",
+   "customer": "Hoàng Minh Đức",
+   "city": "Cần Thơ",
+   "employee": "Trần Quốc Bảo",
+   "quantity": 2,
+   "revenue": 700000
+  },
+  {
+   "order_id": 10,
+   "order_code": "HD-2025-004",
+   "order_day": "2025-01-29",
+   "order_status": "completed",
+   "customer": "Phạm Thu Dung",
+   "city": "Hải Phòng",
+   "employee": "Lê Thị Hồng",
+   "quantity": 3,
+   "revenue": 920000
+  },
+  {
+   "order_id": 7,
+   "order_code": "HD-2025-003",
+   "order_day": "2025-01-22",
+   "order_status": "completed",
+   "customer": "Lê Hoàng Cường",
+   "city": "Đà Nẵng",
+   "employee": "Nguyễn Thị Mai",
+   "quantity": 1,
+   "revenue": 650000
+  },
+  {
+   "order_id": 5,
+   "order_code": "HD-2025-002",
+   "order_day": "2025-01-15",
+   "order_status": "completed",
+   "customer": "Trần Thị Bình",
+   "city": "TP. Hồ Chí Minh",
+   "employee": "Trần Quốc Bảo",
+   "quantity": 3,
+   "revenue": 690000
+  },
+  {
+   "order_id": 2,
+   "order_code": "HD-2025-001",
+   "order_day": "2025-01-08",
+   "order_status": "completed",
+   "customer": "Nguyễn Văn An",
+   "city": "Hà Nội",
+   "employee": "Nguyễn Thị Mai",
+   "quantity": 3,
+   "revenue": 1150000
+  }
+ ],
+ "_source": "local-postgres (seed của supabase_schema_and_seed.sql)"
+}

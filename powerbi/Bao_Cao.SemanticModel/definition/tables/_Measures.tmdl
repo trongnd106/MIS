@@ -1,0 +1,274 @@
+/// Bảng chứa toàn bộ measure DAX (bảng rỗng 1 cột kỹ thuật ẩn).
+table _Measures
+	lineageTag: b281cb9c-dcc2-5550-97ce-02492b8e23cf
+
+	/// Tổng doanh thu đơn completed = SUM(quantity × unit_price). Kiểm đối SQL: 19.210.000 ₫.
+	measure 'Total Revenue' = CALCULATE( SUM('Fact_Sales'[revenue]), 'Fact_Sales'[order_status] = "completed" )
+		formatString: #,##0 "₫"
+		displayFolder: 1. Doanh thu & Bán hàng
+		lineageTag: 5c168d37-8ca2-5a72-b269-26fed629b603
+
+	/// Doanh thu mọi trạng thái (gồm pending/cancelled) — chỉ dùng đối chiếu.
+	measure 'Revenue All Statuses' = SUM('Fact_Sales'[revenue])
+		formatString: #,##0 "₫"
+		displayFolder: 1. Doanh thu & Bán hàng
+		lineageTag: 4afd2e65-cf87-57e6-97f0-0025b05a1218
+
+	measure 'Revenue Completed %' = DIVIDE( [Total Revenue], [Revenue All Statuses] )
+		formatString: 0.0%
+		displayFolder: 1. Doanh thu & Bán hàng
+		lineageTag: 26dde96b-60c0-5eb8-a633-7027fc1f3986
+
+	/// Số đơn completed (DISTINCTCOUNT order_id). Kỳ vọng 21.
+	measure 'Total Orders' = CALCULATE( DISTINCTCOUNT('Fact_Sales'[order_id]), 'Fact_Sales'[order_status] = "completed" )
+		formatString: #,##0
+		displayFolder: 1. Doanh thu & Bán hàng
+		lineageTag: 830bf1b5-e777-5aa3-ace2-1af30a6cd2fc
+
+	measure 'Orders All Statuses' = DISTINCTCOUNT('Fact_Sales'[order_id])
+		formatString: #,##0
+		displayFolder: 1. Doanh thu & Bán hàng
+		lineageTag: cad8c507-8d0f-5828-85da-3f6460c57370
+
+	/// Tổng số lượng sản phẩm đã bán (đơn completed). Kỳ vọng 54.
+	measure 'Total Quantity' = CALCULATE( SUM('Fact_Sales'[quantity]), 'Fact_Sales'[order_status] = "completed" )
+		formatString: #,##0
+		displayFolder: 1. Doanh thu & Bán hàng
+		lineageTag: 8f2914f1-5407-5e24-995f-55d260417e12
+
+	/// Giá trị trung bình mỗi đơn = Total Revenue / Total Orders. Kỳ vọng ~914.762 ₫.
+	measure 'Avg Order Value' = DIVIDE( [Total Revenue], [Total Orders] )
+		formatString: #,##0 "₫"
+		displayFolder: 1. Doanh thu & Bán hàng
+		lineageTag: 5cd2cdbf-36f1-5480-818d-9e89cafefd14
+
+	/// Số khách hàng khác nhau đã mua (đơn completed). Kỳ vọng 8.
+	measure 'Total Customers' = CALCULATE( DISTINCTCOUNT('Fact_Sales'[customer_id]), 'Fact_Sales'[order_status] = "completed" )
+		formatString: #,##0
+		displayFolder: 1. Doanh thu & Bán hàng
+		lineageTag: a8bf6714-a9bb-5b19-b595-9dfb7697647c
+
+	measure 'Revenue per Customer' = DIVIDE( [Total Revenue], [Total Customers] )
+		formatString: #,##0 "₫"
+		displayFolder: 1. Doanh thu & Bán hàng
+		lineageTag: 914ffe82-950c-5633-b3d3-bbc7fe59bd22
+
+	/// Tăng trưởng doanh thu tháng gần nhất trong ngữ cảnh so với tháng liền trước. Kỳ vọng toàn kỳ = -43,7% (T6 1,88 Tr vs T5 3,34 Tr); tháng 2 = +5,9%.
+	measure 'MoM Growth %' =
+			VAR maxDate = MAX('Dim_Date'[Date])
+			VAR curStart = DATE(YEAR(maxDate), MONTH(maxDate), 1)
+			VAR curEnd = EOMONTH(maxDate, 0)
+			VAR prevStart = EOMONTH(maxDate, -2) + 1
+			VAR prevEnd = EOMONTH(maxDate, -1)
+			VAR curRev = CALCULATE( [Total Revenue], REMOVEFILTERS('Dim_Date'), 'Dim_Date'[Date] >= curStart, 'Dim_Date'[Date] <= curEnd )
+			VAR prevRev = CALCULATE( [Total Revenue], REMOVEFILTERS('Dim_Date'), 'Dim_Date'[Date] >= prevStart, 'Dim_Date'[Date] <= prevEnd )
+			RETURN DIVIDE( curRev - prevRev, prevRev )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2. Tăng trưởng
+		lineageTag: af3d377f-eba2-532b-b8c7-f9347ea5e18f
+
+	/// Chênh lệch doanh thu (VND) tháng gần nhất so với tháng liền trước.
+	measure 'MoM Growth Amount' =
+			VAR maxDate = MAX('Dim_Date'[Date])
+			VAR curStart = DATE(YEAR(maxDate), MONTH(maxDate), 1)
+			VAR curEnd = EOMONTH(maxDate, 0)
+			VAR prevStart = EOMONTH(maxDate, -2) + 1
+			VAR prevEnd = EOMONTH(maxDate, -1)
+			VAR curRev = CALCULATE( [Total Revenue], REMOVEFILTERS('Dim_Date'), 'Dim_Date'[Date] >= curStart, 'Dim_Date'[Date] <= curEnd )
+			VAR prevRev = CALCULATE( [Total Revenue], REMOVEFILTERS('Dim_Date'), 'Dim_Date'[Date] >= prevStart, 'Dim_Date'[Date] <= prevEnd )
+			RETURN curRev - prevRev
+		formatString: +#,##0 "₫";-#,##0 "₫";0 "₫"
+		displayFolder: 2. Tăng trưởng
+		lineageTag: 3b808e52-675b-5434-bf57-a75e02fa9496
+
+	/// Doanh thu luỹ kế (cumulative) theo ngày trong khoảng đang chọn.
+	measure 'Running Revenue' = CALCULATE( [Total Revenue], FILTER( ALLSELECTED('Dim_Date'[Date]), 'Dim_Date'[Date] <= MAX('Dim_Date'[Date]) ) )
+		formatString: #,##0 "₫"
+		displayFolder: 2. Tăng trưởng
+		lineageTag: 333e41b3-8a39-566f-bb21-ac4b1e8d0c0c
+
+	/// Doanh thu luỹ kế từ đầu năm tới ngày đang xét (Time Intelligence TOTALYTD).
+	measure 'Revenue YTD' = TOTALYTD( [Total Revenue], 'Dim_Date'[Date] )
+		formatString: #,##0 "₫"
+		displayFolder: 2. Tăng trưởng
+		lineageTag: 5e63b3dd-42c9-5166-a902-e26fc3899c22
+
+	/// Số sản phẩm có phát sinh bán (đơn completed).
+	measure 'Products Sold' = CALCULATE( DISTINCTCOUNT('Fact_Sales'[product_id]), 'Fact_Sales'[order_status] = "completed" )
+		formatString: #,##0
+		displayFolder: 3. Sản phẩm & Tồn kho
+		lineageTag: 4a124ef1-33f9-59c7-85ef-a3b4e000b395
+
+	measure 'Units Sold' = CALCULATE( SUM('Fact_Sales'[quantity]), 'Fact_Sales'[order_status] = "completed" )
+		formatString: #,##0
+		displayFolder: 3. Sản phẩm & Tồn kho
+		lineageTag: ee433f9c-7fb5-5519-b870-2ebd170c6d03
+
+	/// Xếp hạng sản phẩm theo doanh thu trong ngữ cảnh đang lọc; BLANK ở cấp tổng.
+	measure 'Top Product Rank' =
+			IF( ISINSCOPE('Dim_Products'[product_name]),
+			    RANKX( ALLSELECTED('Dim_Products'[product_name]), [Total Revenue], , DESC, DENSE ),
+			    BLANK() )
+		formatString: #,##0
+		displayFolder: 3. Sản phẩm & Tồn kho
+		lineageTag: 0706e81a-497c-556c-8003-05d0216243b4
+
+	measure 'Revenue Share %' = DIVIDE( [Total Revenue], CALCULATE( [Total Revenue], ALLSELECTED() ) )
+		formatString: 0.0%
+		displayFolder: 3. Sản phẩm & Tồn kho
+		lineageTag: d9854ca4-7433-5901-b96b-769df47fba1b
+
+	/// Doanh thu của Top 5 sản phẩm bán chạy trong ngữ cảnh hiện tại.
+	measure 'Top 5 Products Revenue' =
+			CALCULATE(
+			    [Total Revenue],
+			    TOPN( 5, ALLSELECTED('Dim_Products'[product_name]), [Total Revenue], DESC )
+			)
+		formatString: #,##0 "₫"
+		displayFolder: 3. Sản phẩm & Tồn kho
+		lineageTag: 19e4b16e-3e2c-5208-893c-79cbd13148d5
+
+	measure 'Top 5 Concentration %' = DIVIDE( [Top 5 Products Revenue], [Total Revenue] )
+		formatString: 0.0%
+		displayFolder: 3. Sản phẩm & Tồn kho
+		lineageTag: 02f75966-fe3a-5ce3-83b8-d4ae44ee516d
+
+	/// Giá trị tồn kho hiện tại = SUM(stock_quantity × unit_price), sản phẩm đang kinh doanh. Kỳ vọng 361.880.000 ₫.
+	measure 'Total Inventory Value' = CALCULATE( SUM('Fact_Inventory'[inventory_value]), 'Fact_Inventory'[is_active] = TRUE() )
+		formatString: #,##0 "₫"
+		displayFolder: 3. Sản phẩm & Tồn kho
+		lineageTag: fa2184f3-ad1c-56fd-911b-bb61f0389ca0
+
+	measure 'Total Stock' = CALCULATE( SUM('Fact_Inventory'[stock_quantity]), 'Fact_Inventory'[is_active] = TRUE() )
+		formatString: #,##0
+		displayFolder: 3. Sản phẩm & Tồn kho
+		lineageTag: 71596b5a-d2a1-5f80-ab08-55dc6f1790fb
+
+	/// Số SKU đang bán có stock_quantity <= reorder_level. Kỳ vọng 3 (GD002, GD001, PK002).
+	measure 'Low Stock Count' = CALCULATE( SUM('Fact_Inventory'[is_low_stock]), 'Fact_Inventory'[is_active] = TRUE() )
+		formatString: #,##0
+		displayFolder: 3. Sản phẩm & Tồn kho
+		lineageTag: f2b4b1ff-55ca-5b56-bfca-e5dbefabb207
+
+	measure 'Low Stock Value' = CALCULATE( SUM('Fact_Inventory'[inventory_value]), 'Fact_Inventory'[is_low_stock] = 1, 'Fact_Inventory'[is_active] = TRUE() )
+		formatString: #,##0 "₫"
+		displayFolder: 3. Sản phẩm & Tồn kho
+		lineageTag: 8026d4e2-344c-5a64-892e-58ad02260cb9
+
+	measure 'Stock Status' =
+			VAR qty = SUM('Fact_Inventory'[stock_quantity])
+			VAR reorder = MAX('Fact_Inventory'[reorder_level])
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        qty <= 0, "Hết hàng",
+			        qty <= reorder, "Tồn thấp",
+			        "Đủ hàng"
+			    )
+		displayFolder: 3. Sản phẩm & Tồn kho
+		lineageTag: b8f4a55b-93f5-535d-92d2-03896ca6a097
+
+	measure 'Stock Status Color' = SWITCH( [Stock Status], "Hết hàng", "#B91C1C", "Tồn thấp", "#B45309", "#15803D" )
+		displayFolder: 3. Sản phẩm & Tồn kho
+		isHidden
+		lineageTag: 53551c67-1693-51c4-b0da-2516f1736beb
+
+	/// Khách hàng có đơn completed đầu tiên rơi trong khoảng thời gian đang chọn (toàn kỳ 01–06/2025: 8; từng tháng: T1=4, T2=2, T3=2, T4–T6=0). Dùng ALLSELECTED để giữ bộ lọc ngoài visual (thành phố) — nếu dùng ALL thì khi lọc 1 thành phố sẽ đếm cả khách thành phố khác (Returning Customers âm).
+	measure 'New Customers' =
+			VAR minMonth = MIN('Dim_Date'[Date])
+			VAR maxMonth = MAX('Dim_Date'[Date])
+			RETURN
+			    CALCULATE(
+			        DISTINCTCOUNT('Fact_Sales'[customer_id]),
+			        FILTER(
+			            ALLSELECTED('Dim_Customers'),
+			            'Dim_Customers'[first_order_date] >= minMonth
+			                && 'Dim_Customers'[first_order_date] <= maxMonth
+			        ),
+			        'Fact_Sales'[order_status] = "completed"
+			    )
+		formatString: #,##0
+		displayFolder: 4. Khách hàng & Nhân viên
+		lineageTag: c72c4202-ec62-5aad-ab82-8359285a7741
+
+	/// Khách đã mua trước kỳ đang xét và quay lại mua trong kỳ (từng tháng: T1=0, T2=2, T3=2, T4=4, T5=3, T6=2).
+	measure 'Returning Customers' = [Total Customers] - [New Customers]
+		formatString: #,##0
+		displayFolder: 4. Khách hàng & Nhân viên
+		lineageTag: a3cccb36-8977-5a41-8d21-6197e3c27ea6
+
+	/// Số khách hàng có từ 2 đơn completed trở lên trong ngữ cảnh đang lọc.
+	measure 'Repeat Customers' =
+			COUNTROWS(
+			    FILTER(
+			        VALUES('Dim_Customers'[customer_name]),
+			        [Total Orders] >= 2
+			    )
+			)
+		formatString: #,##0
+		displayFolder: 4. Khách hàng & Nhân viên
+		lineageTag: a2cbded4-72ae-50bf-be95-a6fe450c6c6e
+
+	measure 'Repeat Rate %' = DIVIDE( [Repeat Customers], [Total Customers] )
+		formatString: 0.0%
+		displayFolder: 4. Khách hàng & Nhân viên
+		lineageTag: b3b435af-6c57-5c5e-9d48-80a79ecb8681
+
+	measure 'New Customer %' = DIVIDE( [New Customers], [Total Customers] )
+		formatString: 0.0%
+		displayFolder: 4. Khách hàng & Nhân viên
+		lineageTag: 9292e9c4-b30e-5bcb-b932-b87d19c5cee7
+
+	measure 'Orders per Customer' = DIVIDE( [Total Orders], [Total Customers] )
+		formatString: 0.00
+		displayFolder: 4. Khách hàng & Nhân viên
+		lineageTag: 0e524361-819c-5c19-a924-a8a698c51e5f
+
+	measure 'Selected Month' = SELECTEDVALUE('Dim_Date'[YearMonth], "Tất cả các tháng")
+		displayFolder: 5. Phụ trợ UI
+		lineageTag: 4617c2f8-de40-539c-aeed-79884b41874b
+
+	measure 'Selected City' = SELECTEDVALUE('Dim_Customers'[city], "Tất cả thành phố")
+		displayFolder: 5. Phụ trợ UI
+		lineageTag: 2b2dd05d-e4e0-5f85-8917-5c52b800c9d0
+
+	measure 'Selected Product' = SELECTEDVALUE('Dim_Products'[product_name], "Tất cả sản phẩm")
+		displayFolder: 5. Phụ trợ UI
+		lineageTag: dcbe825a-3399-5d15-9407-c7f3d0880617
+
+	measure 'Selected Customer Name' = SELECTEDVALUE('Dim_Customers'[customer_name], "Chưa chọn khách hàng")
+		displayFolder: 5. Phụ trợ UI
+		lineageTag: df008bfd-09d8-523c-afdc-27617efa83e4
+
+	measure 'Selected Customer City' = SELECTEDVALUE('Dim_Customers'[city], "—")
+		displayFolder: 5. Phụ trợ UI
+		lineageTag: 840dd9b1-e13b-5800-bbc5-de17d6fabac0
+
+	measure 'Selected Customer Phone' = SELECTEDVALUE('Dim_Customers'[phone], "—")
+		displayFolder: 5. Phụ trợ UI
+		lineageTag: 687a872e-9fe8-5a4e-88a0-cf492f169085
+
+	/// Doanh thu của khách hàng đang chọn ở trang drill-through.
+	measure 'Selected Customer Revenue' = [Total Revenue]
+		formatString: #,##0 "₫"
+		displayFolder: 5. Phụ trợ UI
+		lineageTag: 13ead7f0-4267-542b-b351-8784f677ca41
+
+	measure 'Selected Customer Orders' = [Total Orders]
+		formatString: #,##0
+		displayFolder: 5. Phụ trợ UI
+		lineageTag: 0dff57a6-e5df-514f-8519-0f80aec3b5a7
+
+	column Column
+		dataType: string
+		isHidden
+		lineageTag: d609b9a1-0ce2-5087-8bec-f7c8a7d5e02c
+		summarizeBy: none
+		sourceColumn: Column
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Column = text], {})
+				in
+				    Source

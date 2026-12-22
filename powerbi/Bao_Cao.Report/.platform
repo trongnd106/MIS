@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Bao_Cao — Báo cáo bán hàng & tồn kho MIS Store"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "35f891fb-3e17-4862-80e3-d984d1283702"
+  }
+}

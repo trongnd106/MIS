@@ -1,0 +1,66 @@
+/// Ảnh chụp tồn kho hiện tại (1 dòng = 1 sản phẩm, bảng products). Cột inventory_value và is_low_stock tạo trong Power Query.
+table Fact_Inventory
+	lineageTag: c5ed7b96-e99b-517d-8a6c-1a0b08c27a62
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b67e76af-6e21-587f-b7ee-b10c46acbc59
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column stock_quantity
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 02589912-e99e-5ed1-90c4-f47bdc7d1de9
+		summarizeBy: sum
+		sourceColumn: stock_quantity
+
+	column reorder_level
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 91e98685-03f2-5000-84bd-e0b0e3a8c3bd
+		summarizeBy: none
+		sourceColumn: reorder_level
+
+	column unit_price
+		dataType: decimal
+		formatString: #,##0 "₫"
+		lineageTag: 0d359039-8e6f-579e-86c1-9831543068d4
+		summarizeBy: none
+		sourceColumn: unit_price
+
+	column inventory_value
+		dataType: decimal
+		formatString: #,##0 "₫"
+		lineageTag: 73e07b54-95aa-5942-bcf5-780d72b21bb5
+		summarizeBy: sum
+		sourceColumn: inventory_value
+
+	column is_low_stock
+		dataType: int64
+		formatString: 0
+		lineageTag: 821f2c6f-6d36-5950-bb4a-acdc7deccb10
+		summarizeBy: sum
+		sourceColumn: is_low_stock
+
+	column is_active
+		dataType: boolean
+		lineageTag: 6bc5ebc6-0def-5da4-86cb-6c5ddfd22c33
+		summarizeBy: none
+		sourceColumn: is_active
+	partition Fact_Inventory = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    products = Source{[Schema = "public", Item = "products"]}[Data],
+				    #"Selected columns" = Table.SelectColumns(products, {"product_id", "stock_quantity", "reorder_level", "unit_price", "is_active"}),
+				    #"Added inventory value" = Table.AddColumn(#"Selected columns", "inventory_value", each [stock_quantity] * [unit_price], Currency.Type),
+				    #"Added low stock flag" = Table.AddColumn(#"Added inventory value", "is_low_stock", each if [is_active] and [stock_quantity] <= [reorder_level] then 1 else 0, Int64.Type),
+				    #"Changed types" = Table.TransformColumnTypes(#"Added low stock flag", {{"product_id", Int64.Type}, {"stock_quantity", Int64.Type}, {"reorder_level", Int64.Type}, {"unit_price", Currency.Type}, {"is_active", type logical}, {"inventory_value", Currency.Type}, {"is_low_stock", Int64.Type}}, "en-US")
+				in
+				    #"Changed types"
+
+	annotation PBI_ResultType = Table

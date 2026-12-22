@@ -1,0 +1,65 @@
+/// Chiều khách hàng (customers) + first_order_date tính trong Power Query (MIN order_date mọi trạng thái, quy đổi về ngày giờ VN UTC+7) để phân loại khách mới / quay lại.
+table Dim_Customers
+	lineageTag: 183e06f3-0ad6-5d81-bc3c-9725319e7ff5
+
+	column customer_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 89f0a265-af22-52f2-a2c6-3697db81c2d8
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column customer_name
+		dataType: string
+		lineageTag: 77161903-fda8-58b5-ba4d-2c818af3f253
+		summarizeBy: none
+		sourceColumn: customer_name
+
+	column phone
+		dataType: string
+		lineageTag: c1067e66-db80-53c1-aae0-5ffc4b4bf4b9
+		summarizeBy: none
+		sourceColumn: phone
+
+	column email
+		dataType: string
+		lineageTag: a26a91d5-312f-5920-aa10-ac5be84160c2
+		summarizeBy: none
+		sourceColumn: email
+
+	column city
+		dataType: string
+		lineageTag: 4a7700e2-1d63-5aac-bb55-20a76dbd600d
+		summarizeBy: none
+		sourceColumn: city
+
+	/// Ngày đặt hàng đầu tiên — nguồn cho measure 'New Customers'.
+	column first_order_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 179dfa4f-eee4-5d1a-b7e8-118c92e70a66
+		summarizeBy: none
+		sourceColumn: first_order_date
+
+		annotation UnderlyingDateTimeDataType = Date
+	partition Dim_Customers = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    customers = Source{[Schema = "public", Item = "customers"]}[Data],
+				    orders = Source{[Schema = "public", Item = "orders"]}[Data],
+				    #"Removed technical columns" = Table.RemoveColumns(customers, {"created_at"}),
+				    #"Selected order keys" = Table.TransformColumnTypes(Table.SelectColumns(orders, {"customer_id", "order_date"}), {{"customer_id", Int64.Type}, {"order_date", type datetimezone}}),
+				    #"First order per customer" = Table.Group(#"Selected order keys", {"customer_id"}, {{"first_order_date", each List.Min([order_date]), type datetimezone}}),
+				    #"First order date day" = Table.TransformColumnTypes(Table.AddColumn(#"First order per customer", "first_order_date_day", each Date.From(DateTimeZone.SwitchZone([first_order_date], 7)), type date), {{"first_order_date_day", type date}}),
+				    #"Merged first order" = Table.NestedJoin(#"Removed technical columns", {"customer_id"}, Table.SelectColumns(#"First order date day", {"customer_id", "first_order_date_day"}), {"customer_id"}, "first_order", JoinKind.LeftOuter),
+				    #"Expanded first order" = Table.ExpandTableColumn(#"Merged first order", "first_order", {"first_order_date_day"}),
+				    #"Renamed columns" = Table.RenameColumns(#"Expanded first order", {{"full_name", "customer_name"}, {"first_order_date_day", "first_order_date"}}),
+				    #"Changed types" = Table.TransformColumnTypes(#"Renamed columns", {{"customer_id", Int64.Type}, {"customer_name", type text}, {"phone", type text}, {"email", type text}, {"city", type text}, {"first_order_date", type date}}, "en-US")
+				in
+				    #"Changed types"
+
+	annotation PBI_ResultType = Table

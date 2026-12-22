@@ -1,0 +1,12 @@
+/// PostgreSQL endpoint của Supabase — dùng Supavisor/Session pooler để có IPv4 cho Power BI Desktop.
+/// Dạng: aws-0-<region>.pooler.supabase.com:5432 (Supabase → Connect → Session pooler).
+expression Server = "aws-0-ap-southeast-1.pooler.supabase.com:5432" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f2c8c9a9-c848-5f14-b441-65fd20c87c4a
+
+	annotation PBI_ResultType = Text
+
+/// Tên database PostgreSQL của Supabase (mặc định 'postgres').
+expression Database = "postgres" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4e711161-7896-5508-8c39-bd25eb638837
+
+	annotation PBI_ResultType = Text
