@@ -1,0 +1,107 @@
+/// Bảng chiều thời gian (Date dimension) cho Time Intelligence: sinh trong Power Query (List.Dates) phủ đúng khoảng MIN–MAX orders.order_date (giờ VN, UTC+7); cột Date là isKey + dataCategory Time (đánh dấu Mark as date table).
+table Dim_Date
+	lineageTag: ec7fe3aa-a601-5c51-b8d1-af00c4831a3a
+	dataCategory: Time
+
+	/// Ngày (không giờ) dùng làm khóa liên kết với Fact_Sales[order_day].
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 84cead4f-47bc-5624-aeec-a71bf12de666
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 285523b3-c859-570e-bc5d-5a02de7cc309
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		lineageTag: f0614fff-2b73-5064-814b-94c8114537d8
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column YearQuarter
+		dataType: string
+		lineageTag: 8c0a7279-0e11-5038-a4ba-7c0cf5fc4478
+		summarizeBy: none
+		sourceColumn: YearQuarter
+
+	/// Nhãn YYYY-MM dùng cho trục thời gian; sắp theo YearMonthNo (số YYYYMM).
+	column YearMonth
+		dataType: string
+		lineageTag: fd924681-53ab-55da-b3b9-4718bf5c8bbe
+		summarizeBy: none
+		sourceColumn: YearMonth
+		sortByColumn: YearMonthNo
+
+	/// Khóa sắp xếp dạng số YYYYMM (Year×100 + Month) — cột sortByColumn hợp lệ cho YearMonth/MonthYear.
+	column YearMonthNo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d5e354cd-c5e5-52b6-afd7-498b36cca711
+		summarizeBy: none
+		sourceColumn: YearMonthNo
+
+	column MonthNo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 766b3ff4-17bc-5407-b882-17325121bebd
+		summarizeBy: none
+		sourceColumn: MonthNo
+
+	column MonthName
+		dataType: string
+		lineageTag: c8e60791-e9b7-5383-be1a-9b3fff97c975
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNo
+
+	column MonthYear
+		dataType: string
+		lineageTag: 5e2049dc-1679-53d7-a914-8748c72c8381
+		summarizeBy: none
+		sourceColumn: MonthYear
+		sortByColumn: YearMonthNo
+
+	column DayOfWeek
+		dataType: string
+		lineageTag: b1bd1729-bdc9-5707-88c2-8bdbe5693df1
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				let
+				    orders = fnBang("orders"),
+				    typedOrders = Table.TransformColumnTypes(Table.SelectColumns(orders, {"order_date"}), {{"order_date", type datetimezone}}),
+				    orderDays = Table.AddColumn(typedOrders, "day", each Date.From(DateTimeZone.SwitchZone([order_date], 7)), type date),
+				    minDate = List.Min(orderDays[day]),
+				    maxDate = List.Max(orderDays[day]),
+				    dateList = List.Dates(minDate, Duration.Days(maxDate - minDate) + 1, #duration(1, 0, 0, 0)),
+				    dateTable = Table.FromList(dateList, Splitter.SplitByNothing(), {"Date"}, null, ExtraValues.Error),
+				    typed = Table.TransformColumnTypes(dateTable, {{"Date", type date}}),
+				    addYear = Table.AddColumn(typed, "Year", each Date.Year([Date]), Int64.Type),
+				    addQuarter = Table.AddColumn(addYear, "Quarter", each "Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    addYearQuarter = Table.AddColumn(addQuarter, "YearQuarter", each Text.From(Date.Year([Date])) & "-Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    addYearMonth = Table.AddColumn(addYearQuarter, "YearMonth", each Date.ToText([Date], [Format = "yyyy-MM"]), type text),
+				    addMonthNo = Table.AddColumn(addYearMonth, "MonthNo", each Date.Month([Date]), Int64.Type),
+				    addMonthYear = Table.AddColumn(addMonthNo, "MonthYear", each Date.ToText([Date], [Format = "MM/yyyy"]), type text),
+				    addMonthName = Table.AddColumn(addMonthYear, "MonthName", each "Tháng " & Text.From(Date.Month([Date])), type text),
+				    addYearMonthNo = Table.AddColumn(addMonthName, "YearMonthNo", each Date.Year([Date]) * 100 + Date.Month([Date]), Int64.Type),
+				    addDayOfWeek = Table.AddColumn(addYearMonthNo, "DayOfWeek", each {"Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7", "Chủ nhật"}{Date.DayOfWeek([Date], Day.Monday)}, type text),
+				    removed = Table.SelectColumns(addDayOfWeek, {"Date", "Year", "Quarter", "YearQuarter", "YearMonth", "YearMonthNo", "MonthNo", "MonthName", "MonthYear", "DayOfWeek"})
+				in
+				    removed
+
+	annotation PBI_ResultType = Table
+

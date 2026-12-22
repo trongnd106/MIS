@@ -1,0 +1,82 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "customTheme": {
+      "name": "MIS_theme.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.96",
+        "report": "2.0.96",
+        "page": "1.3.96"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "MIS_theme.json",
+          "path": "MIS_theme.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "close.png",
+          "path": "close.png",
+          "type": "Image"
+        },
+        {
+          "name": "delivery-truck.png",
+          "path": "delivery-truck.png",
+          "type": "Image"
+        },
+        {
+          "name": "demographic.png",
+          "path": "demographic.png",
+          "type": "Image"
+        },
+        {
+          "name": "income-graph.png",
+          "path": "income-graph.png",
+          "type": "Image"
+        },
+        {
+          "name": "money-growth.png",
+          "path": "money-growth.png",
+          "type": "Image"
+        },
+        {
+          "name": "online-shopping.png",
+          "path": "online-shopping.png",
+          "type": "Image"
+        },
+        {
+          "name": "revenue.png",
+          "path": "revenue.png",
+          "type": "Image"
+        },
+        {
+          "name": "society.png",
+          "path": "society.png",
+          "type": "Image"
+        },
+        {
+          "name": "star.png",
+          "path": "star.png",
+          "type": "Image"
+        },
+        {
+          "name": "users.png",
+          "path": "users.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "defaultDrillFilterOtherVisuals": true,
+    "useEnhancedTooltips": true
+  }
+}

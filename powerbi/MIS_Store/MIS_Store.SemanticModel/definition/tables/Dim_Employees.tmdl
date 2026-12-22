@@ -1,0 +1,65 @@
+/// Chiều nhân viên (employees): bán hàng / quản lý cửa hàng / kho vận.
+table Dim_Employees
+	lineageTag: 5e257797-0658-5838-9fb6-3ba9b3580b27
+
+	column employee_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7fbf41c1-ff1b-508a-889b-8ade50a04d1d
+		summarizeBy: none
+		sourceColumn: employee_id
+
+	column employee_code
+		dataType: string
+		lineageTag: d92fe8d0-ebed-5346-8abd-cfdc8c554463
+		summarizeBy: none
+		sourceColumn: employee_code
+
+	column employee_name
+		dataType: string
+		lineageTag: 8e3b93f6-8691-5ccf-b451-bb0d53daf130
+		summarizeBy: none
+		sourceColumn: employee_name
+
+	column role
+		dataType: string
+		lineageTag: 6c957747-09d8-50e1-ac11-4b30df40cff8
+		summarizeBy: none
+		sourceColumn: role
+
+	column phone
+		dataType: string
+		lineageTag: 686fcedb-2dbd-5100-be64-8884fb02ffe7
+		summarizeBy: none
+		sourceColumn: phone
+
+	column hired_at
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 33f6f693-0986-5889-8eb9-a740f756dc18
+		summarizeBy: none
+		sourceColumn: hired_at
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_active
+		dataType: boolean
+		lineageTag: 323aab4d-d6be-56e3-9e00-298960e53755
+		summarizeBy: none
+		sourceColumn: is_active
+
+	partition Dim_Employees = m
+		mode: import
+		source =
+				let
+				    employees = fnBang("employees"),
+				    #"Removed columns" = Table.RemoveColumns(employees, {"email"}, MissingField.Ignore),
+				    #"Renamed columns" = Table.RenameColumns(#"Removed columns", {{"full_name", "employee_name"}}),
+				    #"Changed types" = Table.TransformColumnTypes(#"Renamed columns", {{"employee_id", Int64.Type}, {"employee_code", type text}, {"employee_name", type text}, {"role", type text}, {"phone", type text}, {"hired_at", type date}, {"is_active", type logical}}, "en-US")
+				in
+				    #"Changed types"
+
+	annotation PBI_ResultType = Table
+

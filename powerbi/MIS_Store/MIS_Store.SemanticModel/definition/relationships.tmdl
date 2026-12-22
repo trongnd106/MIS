@@ -1,0 +1,20 @@
+relationship 900c8917-3ef0-561c-84d3-8d89bb12e7f8
+	fromColumn: Fact_Sales.customer_id
+	toColumn: Dim_Customers.customer_id
+
+relationship 853f6db5-fffc-5b0a-9b63-b2cedd7bfeb4
+	fromColumn: Fact_Sales.employee_id
+	toColumn: Dim_Employees.employee_id
+
+relationship d3689946-1290-5a96-b268-27f1a252d221
+	fromColumn: Fact_Sales.product_id
+	toColumn: Dim_Products.product_id
+
+relationship 74dc38f4-9502-5e21-877c-16f81c9afda2
+	fromColumn: Fact_Sales.order_day
+	toColumn: Dim_Date.Date
+
+relationship 8f826576-2822-51c4-9e47-a4dcd7a0d09a
+	fromColumn: Fact_Inventory.product_id
+	toColumn: Dim_Products.product_id
+
