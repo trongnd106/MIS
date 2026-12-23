@@ -1,0 +1,92 @@
+/// Chiều sản phẩm: products gộp categories (2 bảng Supabase merge trong Power Query) — 1 chiều phẳng, bỏ cột kỹ thuật description/created_at.
+table Dim_Products
+	lineageTag: aae16ef6-04d3-5285-84b4-ae55cf4df35d
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5b38437e-117a-5d16-bda6-1d361400be87
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column category_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 161f7ddd-69b1-535e-8796-40cf66a80a7e
+		summarizeBy: none
+		sourceColumn: category_id
+
+	column sku
+		dataType: string
+		lineageTag: 1e96a1e6-eb84-50d3-b5f6-15c19c34f8fe
+		summarizeBy: none
+		sourceColumn: sku
+
+	column product_name
+		dataType: string
+		lineageTag: 528f64a5-30dd-5fb3-bba4-929e18e549e1
+		summarizeBy: none
+		sourceColumn: product_name
+
+	/// Giá niêm yết hiện tại (VND); giá đã chốt lúc bán nằm ở Fact_Sales[unit_price].
+	column unit_price
+		dataType: decimal
+		formatString: #,##0 "₫"
+		lineageTag: 057b8d6c-1797-500b-921f-14386f0ab97d
+		summarizeBy: none
+		sourceColumn: unit_price
+
+	column stock_quantity
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4752c0e4-c871-5d1d-852d-f894dbdaa0c7
+		summarizeBy: none
+		sourceColumn: stock_quantity
+
+	column reorder_level
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 8cfbdd5f-4b94-5b26-b0e9-f33dcb3cd5ec
+		summarizeBy: none
+		sourceColumn: reorder_level
+
+	column is_active
+		dataType: boolean
+		lineageTag: 0ad0fa9e-1001-50f8-855f-d3d24dd1c060
+		summarizeBy: none
+		sourceColumn: is_active
+
+	column category_name
+		dataType: string
+		lineageTag: 85c14622-cbe1-596e-82c3-5b2b9de357e6
+		summarizeBy: none
+		sourceColumn: category_name
+
+	/// 1 nếu sản phẩm đang bán và stock_quantity <= reorder_level (tạo trong Power Query).
+	column is_low_stock
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a900e495-69a3-57e8-9bbe-885834ed8d5a
+		summarizeBy: none
+		sourceColumn: is_low_stock
+
+	partition Dim_Products = m
+		mode: import
+		source =
+				let
+				    products = fnBang("products"),
+				    categories = fnBang("categories"),
+				    #"Merged categories" = Table.NestedJoin(products, {"category_id"}, categories, {"category_id"}, "cat", JoinKind.LeftOuter),
+				    #"Expanded categories" = Table.ExpandTableColumn(#"Merged categories", "cat", {"name"}, {"category_name"}),
+				    #"Removed technical columns" = Table.RemoveColumns(#"Expanded categories", {"description", "created_at"}, MissingField.Ignore),
+				    #"Renamed columns" = Table.RenameColumns(#"Removed technical columns", {{"name", "product_name"}}),
+				    #"Added low stock flag" = Table.AddColumn(#"Renamed columns", "is_low_stock", each if [is_active] and [stock_quantity] <= [reorder_level] then 1 else 0, Int64.Type),
+				    #"Changed types" = Table.TransformColumnTypes(#"Added low stock flag", {{"product_id", Int64.Type}, {"category_id", Int64.Type}, {"sku", type text}, {"product_name", type text}, {"unit_price", Currency.Type}, {"stock_quantity", Int64.Type}, {"reorder_level", Int64.Type}, {"is_active", type logical}, {"category_name", type text}, {"is_low_stock", Int64.Type}}, "en-US")
+				in
+				    #"Changed types"
+
+	annotation PBI_ResultType = Table
+

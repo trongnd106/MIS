@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "MIS_Store"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f1510e7a-cb39-5cc8-95a3-f62e8211b0d2"
+  }
+}

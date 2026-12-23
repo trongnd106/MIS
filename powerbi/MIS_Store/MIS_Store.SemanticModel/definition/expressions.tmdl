@@ -1,0 +1,152 @@
+/// Nguồn dữ liệu: "Mau" = dữ liệu mẫu nhúng sẵn (trùng file SQL seed); "Supabase" = đọc database thật.
+expression NguonDuLieu = "Supabase" meta [IsParameterQuery=true, List={"Mau", "Supabase"}, DefaultValue="Mau", Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 09ed19bb-6cde-5e7c-9c78-38fb7d6ecc94
+
+	annotation PBI_ResultType = Text
+
+/// PostgreSQL endpoint của Supabase — dùng Supavisor/Session pooler để có IPv4 cho Power BI Desktop.
+/// Dạng: aws-0-<region>.pooler.supabase.com:5432 (Supabase → Connect → Session pooler).
+expression Server = "aws-1-eu-west-1.pooler.supabase.com:5432" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f2c8c9a9-c848-5f14-b441-65fd20c87c4a
+
+	annotation PBI_ResultType = Text
+
+/// Tên database PostgreSQL của Supabase (mặc định 'postgres').
+expression Database = "postgres" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4e711161-7896-5508-8c39-bd25eb638837
+
+	annotation PBI_ResultType = Text
+
+/// Dữ liệu mẫu lấy từ database/supabase_schema_and_seed.sql.
+expression DuLieuMau =
+		[
+		    categories = #table(type table [category_id = Int64.Type, name = text, description = nullable text], {
+		        {1, "Áo thun", "Áo thun các loại: basic, polo, oversize"},
+		        {2, "Quần jean", "Quần jean nam nữ: slim, baggy, short"},
+		        {3, "Áo khoác", "Áo khoác bomber, denim, gió"},
+		        {4, "Giày dép", "Giày sneaker, chạy bộ, dép sandal"},
+		        {5, "Phụ kiện", "Nón, balo, thắt lưng"}
+		    }),
+		    products = #table(type table [product_id = Int64.Type, category_id = Int64.Type, sku = text, name = text, description = nullable text, unit_price = number, stock_quantity = Int64.Type, reorder_level = Int64.Type, is_active = logical], {
+		        {1, 1, "AT001", "Áo thun cotton basic", "Áo thun nam nữ cotton 100%", 150000, 92, 10, true},
+		        {2, 1, "AT002", "Áo thun polo", "Áo thun có cổ polo", 220000, 96, 10, true},
+		        {3, 1, "AT003", "Áo thun oversize", "Áo thun dáng rộng unisex", 180000, 94, 10, true},
+		        {4, 2, "QJ001", "Quần jean slim", "Quần jean ống suông ôm", 450000, 99, 10, true},
+		        {5, 2, "QJ002", "Quần jean baggy", "Quần jean ống rộng", 520000, 97, 10, true},
+		        {6, 2, "QJ003", "Quần jean short", "Quần jean ngắn", 320000, 98, 10, true},
+		        {7, 3, "AK001", "Áo khoác bomber", "Áo khoác bomber chống gió", 650000, 11, 10, true},
+		        {8, 3, "AK002", "Áo khoác denim", "Áo khoác jean", 580000, 98, 10, true},
+		        {9, 3, "AK003", "Áo khoác gió", "Áo khoác gió thể thao", 420000, 98, 10, true},
+		        {10, 4, "GD001", "Giày sneaker trắng", "Giày sneaker da màu trắng", 850000, 8, 10, true},
+		        {11, 4, "GD002", "Giày chạy bộ", "Giày chạy bộ đế êm", 950000, 5, 6, true},
+		        {12, 4, "GD003", "Dép sandal", "Dép quai ngang", 250000, 95, 10, true},
+		        {13, 5, "PK001", "Nón lưỡi trai", "Nón lưỡi trai vải", 120000, 94, 20, true},
+		        {14, 5, "PK002", "Balo thời trang", "Balo chống nước 20L", 480000, 10, 10, true},
+		        {15, 5, "PK003", "Thắt lưng da", "Thắt lưng da bò", 280000, 97, 10, true}
+		    }),
+		    customers = #table(type table [customer_id = Int64.Type, full_name = text, phone = text, email = nullable text, city = nullable text], {
+		        {1, "Nguyễn Văn An", "0901110001", "an.nguyen@example.com", "Hà Nội"},
+		        {2, "Trần Thị Bình", "0901110002", "binh.tran@example.com", "TP. Hồ Chí Minh"},
+		        {3, "Lê Hoàng Cường", "0901110003", "cuong.le@example.com", "Đà Nẵng"},
+		        {4, "Phạm Thu Dung", "0901110004", "dung.pham@example.com", "Hải Phòng"},
+		        {5, "Hoàng Minh Đức", "0901110005", "duc.hoang@example.com", "Cần Thơ"},
+		        {6, "Vũ Ngọc Hà", "0901110006", "ha.vu@example.com", "Hà Nội"},
+		        {7, "Đặng Quốc Huy", "0901110007", "huy.dang@example.com", "TP. Hồ Chí Minh"},
+		        {8, "Bùi Thảo Linh", "0901110008", "linh.bui@example.com", "Huế"}
+		    }),
+		    employees = #table(type table [employee_id = Int64.Type, employee_code = text, full_name = text, role = text, phone = text, email = nullable text, hired_at = text, is_active = logical], {
+		        {1, "NV001", "Nguyễn Thị Mai", "Bán hàng", "0911110001", "mai.nguyen@misstore.vn", "2023-03-01", true},
+		        {2, "NV002", "Trần Quốc Bảo", "Bán hàng", "0911110002", "bao.tran@misstore.vn", "2023-08-15", true},
+		        {3, "NV003", "Lê Thị Hồng", "Quản lý cửa hàng", "0911110003", "hong.le@misstore.vn", "2022-01-10", true},
+		        {4, "NV004", "Phạm Văn Long", "Kho vận", "0911110004", "long.pham@misstore.vn", "2023-11-20", true}
+		    }),
+		    orders = #table(type table [order_id = Int64.Type, order_code = text, customer_id = Int64.Type, employee_id = Int64.Type, order_date = datetimezone, status = text, note = nullable text], {
+		        {1, "HD-2025-001", 1, 1, #datetimezone(2025,1,8,9,30,0,7,0), "completed", null},
+		        {2, "HD-2025-002", 2, 2, #datetimezone(2025,1,15,14,15,0,7,0), "completed", null},
+		        {3, "HD-2025-003", 3, 1, #datetimezone(2025,1,22,10,5,0,7,0), "completed", null},
+		        {4, "HD-2025-004", 4, 3, #datetimezone(2025,1,29,16,45,0,7,0), "completed", null},
+		        {5, "HD-2025-005", 5, 2, #datetimezone(2025,2,5,9,10,0,7,0), "completed", null},
+		        {6, "HD-2025-006", 1, 1, #datetimezone(2025,2,12,11,20,0,7,0), "completed", null},
+		        {7, "HD-2025-007", 6, 4, #datetimezone(2025,2,19,15,0,0,7,0), "completed", null},
+		        {8, "HD-2025-008", 2, 3, #datetimezone(2025,2,26,10,40,0,7,0), "completed", null},
+		        {9, "HD-2025-009", 7, 2, #datetimezone(2025,3,4,9,25,0,7,0), "completed", null},
+		        {10, "HD-2025-010", 3, 1, #datetimezone(2025,3,11,14,30,0,7,0), "completed", null},
+		        {11, "HD-2025-011", 8, 4, #datetimezone(2025,3,18,16,10,0,7,0), "completed", null},
+		        {12, "HD-2025-012", 5, 4, #datetimezone(2025,3,25,10,50,0,7,0), "completed", null},
+		        {13, "HD-2025-013", 6, 2, #datetimezone(2025,4,2,9,5,0,7,0), "completed", null},
+		        {14, "HD-2025-014", 1, 3, #datetimezone(2025,4,9,13,40,0,7,0), "completed", null},
+		        {15, "HD-2025-015", 4, 1, #datetimezone(2025,4,16,15,25,0,7,0), "pending", "Chờ xác nhận thanh toán"},
+		        {16, "HD-2025-016", 7, 4, #datetimezone(2025,4,23,10,15,0,7,0), "completed", null},
+		        {17, "HD-2025-017", 2, 2, #datetimezone(2025,4,30,11,55,0,7,0), "completed", null},
+		        {18, "HD-2025-018", 8, 3, #datetimezone(2025,5,7,9,45,0,7,0), "completed", null},
+		        {19, "HD-2025-019", 3, 1, #datetimezone(2025,5,14,14,5,0,7,0), "cancelled", "Khách đổi ý"},
+		        {20, "HD-2025-020", 5, 2, #datetimezone(2025,5,21,16,30,0,7,0), "completed", null},
+		        {21, "HD-2025-021", 6, 3, #datetimezone(2025,5,28,10,25,0,7,0), "completed", null},
+		        {22, "HD-2025-022", 4, 1, #datetimezone(2025,6,4,9,15,0,7,0), "completed", null},
+		        {23, "HD-2025-023", 7, 4, #datetimezone(2025,6,11,15,40,0,7,0), "completed", null},
+		        {24, "HD-2025-024", 8, 2, #datetimezone(2025,6,18,11,5,0,7,0), "cancelled", "Hết hàng, khách huỷ đơn"}
+		    }),
+		    order_items = #table(type table [order_id = Int64.Type, product_id = Int64.Type, quantity = Int64.Type, unit_price = number], {
+		        {1, 1, 2, 150000},
+		        {1, 10, 1, 850000},
+		        {2, 4, 1, 450000},
+		        {2, 13, 2, 120000},
+		        {3, 7, 1, 650000},
+		        {4, 2, 2, 220000},
+		        {4, 14, 1, 480000},
+		        {5, 5, 1, 520000},
+		        {5, 3, 1, 180000},
+		        {6, 11, 1, 950000},
+		        {6, 12, 2, 250000},
+		        {7, 15, 1, 280000},
+		        {7, 1, 1, 150000},
+		        {8, 8, 1, 580000},
+		        {8, 4, 1, 450000},
+		        {9, 2, 1, 220000},
+		        {9, 6, 1, 320000},
+		        {10, 10, 1, 850000},
+		        {10, 13, 1, 120000},
+		        {10, 1, 1, 150000},
+		        {11, 9, 1, 420000},
+		        {11, 14, 1, 480000},
+		        {12, 5, 1, 520000},
+		        {12, 4, 1, 450000},
+		        {13, 3, 2, 180000},
+		        {13, 15, 1, 280000},
+		        {14, 11, 1, 950000},
+		        {14, 2, 1, 220000},
+		        {15, 7, 1, 650000},
+		        {16, 1, 3, 150000},
+		        {16, 12, 2, 250000},
+		        {17, 6, 1, 320000},
+		        {17, 13, 3, 120000},
+		        {18, 8, 1, 580000},
+		        {18, 14, 1, 480000},
+		        {19, 10, 1, 850000},
+		        {19, 2, 1, 220000},
+		        {20, 3, 1, 180000},
+		        {20, 4, 1, 450000},
+		        {20, 15, 1, 280000},
+		        {21, 11, 1, 950000},
+		        {21, 9, 1, 420000},
+		        {22, 14, 2, 480000},
+		        {22, 1, 1, 150000},
+		        {23, 5, 1, 520000},
+		        {23, 12, 1, 250000},
+		        {24, 7, 1, 650000}
+		    })
+		]
+	lineageTag: 484f8432-5c5b-57f0-836b-3d99a6f8e8d0
+
+	annotation PBI_ResultType = Record
+
+/// Lấy một bảng nguồn theo tên, từ dữ liệu mẫu hoặc Supabase tuỳ tham số NguonDuLieu.
+expression fnBang =
+		(ten as text) as table =>
+		    if NguonDuLieu = "Supabase"
+		    then PostgreSQL.Database(Server, Database){[Schema = "public", Item = ten]}[Data]
+		    else Record.Field(DuLieuMau, ten)
+	lineageTag: ca7de8fb-2247-5f3f-81d8-ea818614d365
+
+	annotation PBI_ResultType = Function
+

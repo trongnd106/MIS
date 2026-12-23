@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 40,
+            "y": 440
+          },
+          "nodeIndex": "Fact_Sales",
+          "nodeLineageTag": "df248fd7-e77f-51c3-bee6-8a292c57bd95",
+          "size": {
+            "height": 330,
+            "width": 250
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 430,
+            "y": 20
+          },
+          "nodeIndex": "Dim_Products",
+          "nodeLineageTag": "aae16ef6-04d3-5285-84b4-ae55cf4df35d",
+          "size": {
+            "height": 330,
+            "width": 250
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 430,
+            "y": 390
+          },
+          "nodeIndex": "Dim_Customers",
+          "nodeLineageTag": "183e06f3-0ad6-5d81-bc3c-9725319e7ff5",
+          "size": {
+            "height": 250,
+            "width": 250
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 430,
+            "y": 690
+          },
+          "nodeIndex": "Dim_Employees",
+          "nodeLineageTag": "5e257797-0658-5838-9fb6-3ba9b3580b27",
+          "size": {
+            "height": 250,
+            "width": 250
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 820,
+            "y": 30
+          },
+          "nodeIndex": "Dim_Date",
+          "nodeLineageTag": "ec7fe3aa-a601-5c51-b8d1-af00c4831a3a",
+          "size": {
+            "height": 330,
+            "width": 250
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 40,
+            "y": 20
+          },
+          "nodeIndex": "Fact_Inventory",
+          "nodeLineageTag": "c5ed7b96-e99b-517d-8a6c-1a0b08c27a62",
+          "size": {
+            "height": 250,
+            "width": 250
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 820,
+            "y": 440
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "b281cb9c-dcc2-5550-97ce-02492b8e23cf",
+          "size": {
+            "height": 190,
+            "width": 230
+          },
+          "zIndex": 6
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 85,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

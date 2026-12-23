@@ -1,0 +1,128 @@
+/// Bảng sự kiện trung tâm: 1 dòng = 1 dòng chi tiết đơn (order_items ⋈ orders). Cột dẫn xuất revenue = quantity × unit_price tạo trong Power Query.
+table Fact_Sales
+	lineageTag: df248fd7-e77f-51c3-bee6-8a292c57bd95
+
+	column order_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 29661309-96bb-5fc6-a91a-7cc9b03f9c4b
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_code
+		dataType: string
+		lineageTag: 3b356ca1-b9cd-5390-8217-8a5ce91eb8de
+		summarizeBy: none
+		sourceColumn: order_code
+
+	/// Ngày đặt hàng theo giờ Việt Nam (UTC+7) — khóa nối Dim_Date[Date].
+	column order_day
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: fda171ef-3b35-5fdb-b627-f2c7bb3580b0
+		summarizeBy: none
+		sourceColumn: order_day
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_timestamp
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd hh:mm
+		lineageTag: 9ddff714-7257-5c6d-9aec-df5bfbea6922
+		summarizeBy: none
+		sourceColumn: order_timestamp
+
+	/// completed / pending / cancelled — measure doanh thu mặc định lọc completed.
+	column order_status
+		dataType: string
+		lineageTag: a92b4a4d-79b6-591f-92df-3867fc7d3a4b
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column customer_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 16c86787-e1b4-5be0-abde-a9153ffbe7b9
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column employee_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d735eb77-3523-5342-8184-048f00d3174f
+		summarizeBy: none
+		sourceColumn: employee_id
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: afdf81b6-d9ec-52fc-ba20-0df93bca661c
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column quantity
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 479f9119-5b02-504c-b877-f97fdbef1b43
+		summarizeBy: sum
+		sourceColumn: quantity
+
+	/// Giá bán chốt tại thời điểm giao dịch (cột lịch sử của order_items).
+	column unit_price
+		dataType: decimal
+		formatString: #,##0 "₫"
+		lineageTag: 87ae3143-4dae-5a78-a85e-436356e47c8c
+		summarizeBy: none
+		sourceColumn: unit_price
+
+	/// Doanh thu dòng = quantity × unit_price (cột dẫn xuất, Power Query).
+	column revenue
+		dataType: decimal
+		formatString: #,##0 "₫"
+		lineageTag: f16e0c42-f76c-50fe-8025-481b91d28309
+		summarizeBy: sum
+		sourceColumn: revenue
+
+	/// revenue nếu đơn completed, ngược lại 0 — cột phụ trợ cho bộ lọc TopN.
+	column completed_revenue
+		dataType: decimal
+		isHidden
+		formatString: #,##0 "₫"
+		lineageTag: 9918570b-ed5b-5a60-a16d-f9bf870d7ed4
+		summarizeBy: sum
+		sourceColumn: completed_revenue
+
+	/// Trạng thái đơn bằng tiếng Việt.
+	column trang_thai
+		dataType: string
+		lineageTag: 6eae7856-544e-5f36-ab62-4079b42b7c17
+		summarizeBy: none
+		sourceColumn: trang_thai
+
+	partition Fact_Sales = m
+		mode: import
+		source =
+				let
+				    orders = fnBang("orders"),
+				    items = fnBang("order_items"),
+				    #"Merged orders" = Table.NestedJoin(items, {"order_id"}, orders, {"order_id"}, "ord", JoinKind.Inner),
+				    #"Expanded orders" = Table.ExpandTableColumn(#"Merged orders", "ord", {"order_code", "customer_id", "employee_id", "order_date", "status"}, {"order_code", "customer_id", "employee_id", "order_date", "status"}),
+				    #"Typed order timestamp" = Table.TransformColumnTypes(#"Expanded orders", {{"order_date", type datetimezone}}),
+				    #"Added order local date" = Table.AddColumn(#"Typed order timestamp", "order_local_date", each Date.From(DateTimeZone.SwitchZone([order_date], 7)), type date),
+				    #"Typed order local date" = Table.TransformColumnTypes(#"Added order local date", {{"order_local_date", type date}}),
+				    #"Added revenue" = Table.AddColumn(#"Typed order local date", "revenue", each [quantity] * [unit_price], Currency.Type),
+				    #"Added completed revenue" = Table.AddColumn(#"Added revenue", "completed_revenue", each if [status] = "completed" then [revenue] else 0, Currency.Type),
+				    #"Selected columns" = Table.SelectColumns(#"Added completed revenue", {"order_id", "order_code", "order_local_date", "order_date", "status", "customer_id", "employee_id", "product_id", "quantity", "unit_price", "revenue", "completed_revenue"}),
+				    #"Renamed columns" = Table.RenameColumns(#"Selected columns", {{"order_local_date", "order_day"}, {"order_date", "order_timestamp"}, {"status", "order_status"}}),
+				    #"Changed types" = Table.TransformColumnTypes(#"Renamed columns", {{"order_id", Int64.Type}, {"order_code", type text}, {"order_day", type date}, {"order_timestamp", type datetimezone}, {"order_status", type text}, {"customer_id", Int64.Type}, {"employee_id", Int64.Type}, {"product_id", Int64.Type}, {"quantity", Int64.Type}, {"unit_price", Currency.Type}, {"revenue", Currency.Type}, {"completed_revenue", Currency.Type}}, "en-US"),
+				    #"Added status label" = Table.AddColumn(#"Changed types", "trang_thai", each if [order_status] = "completed" then "Hoàn thành" else if [order_status] = "pending" then "Chờ xử lý" else "Đã huỷ", type text)
+				in
+				    #"Added status label"
+
+	annotation PBI_ResultType = Table
+
